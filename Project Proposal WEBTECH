@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WATKYPWYA | Clothing Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #121212;
+      color: #e0e0e0;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Light Mode */
+    body.light {
+      background: #f8f9fa;
+      color: #222;
+    }
+
+    nav {
+      position: fixed;
+      top: 34px;
+      width: 100%;
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    body.light nav {
+      background: rgba(255,255,255,0.95);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .logo {
+      text-align: center;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .logo h1 {
+      font-family: 'Shrikhand', cursive;
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      color: #00f5ff;
+    }
+
+    .logo p {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: -5px;
+    }
+
+    .nav-link {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    body.light .nav-link {
+      color: #222;
+    }
+
+    .nav-link:hover {
+      color: #00f5ff;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #e0e0e0;
+    }
+
+    body.light .icon-btn {
+      color: #222;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://source.unsplash.com/1600x900/?streetwear') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 110px;
+    }
+
+    .hero-content h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      color: #00f5ff;
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+	/* glowing button */
+	
+    .btn {
+      position: relative;
+      background: #00f5ff;
+      color: #111;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+	  box-shadow:
+		0 0 10px #00f5ff,
+		0 0 25px #00f5ff;
+    }
+	
+	.btn::before {
+	  content: '';
+	  position: absolute;
+	  inset: -4px;
+	  border-radius: 50px;
+	  background: linear-gradient(135deg, #00f5ff, #00b8ff);
+	  z-index: -1;
+	  filter: blur(12px);
+	  opacity: 0.6;
+	  animation: glowPulse 2.5s ease-in-out infinite;
+	  }
+	  
+ 	@keyframes glowPulse {
+      0%, 100% {
+		opacity: 0.6;
+		filter: blur(12px);
+	 } 
+	 50% {
+	   opacity: 0.9;
+	   filter: blur(18px);
+	 }
+	}
+
+	.btn:hover {
+      background: #00c2cc;
+	  transform: scale(1.08);
+	  box-shadow; 0 0 15px #00f5ff, 0 0 35px #00f5ff;
+	}
+
+	.btn:active {
+      transform: scale(0.97);
+	}
+	
+	/* end of glowing button */
+    
+    section {
+      padding: 80px 5%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: #00f5ff;
+    }
+
+    /* Products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: #1e1e1e;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    body.light .product-card {
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1.2rem;
+    }
+
+    .product-info h3 {
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: #00f5ff;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* Contact */
+    .contact-form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #1e1e1e;
+      padding: 2.5rem;
+      border-radius: 16px;
+    }
+
+    body.light .contact-form {
+      background: #fff;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 1rem;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 8px;
+      color: #e0e0e0;
+    }
+
+    body.light input, body.light textarea {
+      background: #f8f9fa;
+      border: 1px solid #ccc;
+      color: #222;
+    }
+
+    /* Footer */
+    footer {
+      background: #0a0a0a;
+      padding: 3rem 5%;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .dark-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #00f5ff;
+      color: #111;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 245, 255, 0.3);
+    }
+	
+	.announcement-bar {
+	  position: fixed;
+	  top: 0;
+	  width: 100%;
+	  z-index: 1001;
+	  background: #00f5ff;
+	  color: #111;
+	  font-weight: bold;
+	  font-size: 0.9rem;
+	  padding: 10px 0;
+	  text-align: center;
+	  overflow: hidden;
+	  white-space: nowrap;
+	}
+
+	.marquee {
+	  display: inline-block;
+	  animation: marqueeScroll 20s linear infinite;
+	}
+
+	@keyframes marqueeScroll {
+	  0% { transform: translateX(100%); }
+	  100% { transform: translateX(-100%); }
+	}
+
+	/* hamburger menu */
+	.hamburger {
+	  display: none;
+	  background: none;
+	  border: none;
+	  font-size: 1.8rem;
+	  color: #c0c0c0;
+	  cursor: pointer;
+	} 
+	
+	body.light .hamburger {
+	  color: #222;
+	}
+
+	/* Mobile Menu */
+	.mobile-menu {
+	  display: none;
+	  position: fixed;
+	  top: 195px;           /* Increased - important fix */
+	  left: 0;
+	  width: 100%;
+	  background: rgba(18, 18, 18, 0.98);
+	  padding: 25px 0;
+	  flex-direction: column;
+	  gap: 20px;
+	  z-index: 999;
+	  text-align: center;
+	  box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+	}
+
+	body.light .mobile-menu {
+	  background: rgba(255,255,255,0.98);
+	}
+
+	.mobile-menu a {
+	  color: #e0e0e0;
+	  text-decoration: none;
+	  font-size: 1.25rem;
+	  padding: 12px;
+	}
+
+	body.light .mobile-menu a {
+     color: #222;
+	}
+	
+	@media (max-width: 1024px) {
+	   .hero-content h1 {
+	     font-size: 3.8rem;
+		} 
+	}
+
+	@media (max-width: 768px) {
+      nav {
+        top: 48px;
+		padding: 1rem 5%;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.logo {
+      position: static;
+	  transform: none;
+	}
+
+	.nav-left {
+	  display: none;           
+	}
+
+	.nav-right {
+	  width: 100%;
+	  justify-content: space-between;
+	  align-items: center;
+	}
+
+	.hero {
+	  height: 80vh;
+	  margin-top: 170px;
+	}
+
+	.hero-content h1 {
+	  font-size: 2.6rem;
+	}  
+	
+	.hero-content p {
+	  font-size: 1.2rem;
+	}
+
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+	}
+
+    section {
+      padding: 60px 5%;
+	}
+
+    h2 {
+      font-size: 2.3rem;
+	}
+
+    /* Hamburger Menu Settings */
+    .hamburger {
+      display: block;
+	  font-size: 2.2rem;
+	  padding: 5px 12px;
+	  margin-left: auto;
+    }
+  }
+
+	@media (max-width: 480px) {
+	  .hero-content h1 {
+       font-size: 2.4rem;
+	}
+  
+  .btn {
+    padding: 12px 32px;
+    font-size: 1rem;
+	}
+ }
+	
+  </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+	  <span class="marquee">
+		🔥 FREE SHIPPING OVER ₱2,000 &nbsp;&nbsp;•&nbsp;&nbsp; NEW DROP EVERY FRIDAY &nbsp;&nbsp;•&nbsp;&nbsp; LIMITED STOCKS ONLY &nbsp;&nbsp;•&nbsp;&nbsp; USE CODE: REBEL10 FOR 10% OFF 🔥
+      </span>
+    </div>
+	
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-left">
+      <a href="#products" class="nav-link">All Products</a>
+      <a href="#" class="nav-link">Collections</a>
+    </div>
+
+    <div class="logo">
+      <h1>WATKYPWYA</h1>
+      <p>We Are The Kids Your Parents Warned You About</p>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" onclick="toggleSearch()">🔎</button>
+      <a href="#" class="nav-link">Log In</a>
+      <button class="icon-btn">🛒</button>
+      <button onclick="toggleDarkMode()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">🌙</button>
+   
+    <button class="hamburger" onclick="toggleMenu()">
+	☰
+    </button>
+   </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 style="font-size: 4.5rem; color: #00f5ff; margin-bottom: 0.8rem;">
+		Made for the bold
+	  </h1>
+      <p style="font-size: 1.5rem; max-width: 600px; margin: 0 auto 2.5rem; opacity: 0.9;">
+	     Only for the bold
+	  </p>
+      <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Shop Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <h2>Featured Collection</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="https://source.unsplash.com/600x800/?hoodie" alt="Oversized Hoodie">
+        <div class="product-info">
+          <h3>Oversized Rebel Hoodie</h3>
+          <p>Black / Limited</p>
+          <span class="price">₱1,899</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://source.unsplash.com/600x800/?streetwear" alt="Graphic Tee">
+        <div class="product-info">
+          <h3>Warning Graphic Tee</h3>
+          <p>White / Oversized</p>
+          <span class="price">₱899</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://source.unsplash.com/600x800/?jacket" alt="Denim Jacket">
+        <div class="product-info">
+          <h3>Distressed Denim Jacket</h3>
+          <p>Indigo</p>
+          <span class="price">₱2,499</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://source.unsplash.com/600x800/?pants" alt="Cargo Pants">
+        <div class="product-info">
+          <h3>Utility Cargo Pants</h3>
+          <p>Olive</p>
+          <span class="price">₱1,599</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 WATKYPWYA • We Are The Kids Your Parents Warned You About</p>
+    <p style="margin-top:10px;">Manila, Philippines</p>
+  </footer>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" onclick="toggleDarkMode()">☀️</button>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('light');
+      const toggleBtn = document.querySelector('.dark-toggle');
+      toggleBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️';
+    }
+
+    // Simple search alert
+    function toggleSearch() {
+      const searchTerm = prompt("Search products (demo):");
+      if (searchTerm) {
+        alert("Searching for: " + searchTerm + " (This is a demo)");
+      }
+    }
+
+    // Form submission demo
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Thank you! Your message has been received.");
+      this.reset();
+    }); 
+	
+	// Fixed Hamburger Menu
+	function toggleMenu() {
+	let menu = document.querySelector('.mobile-menu');
+
+	if (!menu) {
+		menu = document.createElement('div');
+		menu.className = 'mobile-menu';
+		menu.innerHTML = `
+		  <a href="#products" onclick="toggleMenu()">All Products</a>
+		  <a href="#" onclick="toggleMenu()">Collections</a>
+		  <a href="#" onclick="toggleMenu()">Log In</a>
+		`;
+		document.body.appendChild(menu);
+	  }
+
+	menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+}
+	
+  </script>
+</body>
+</html>
